@@ -94,9 +94,10 @@ set PYTHONPATH=src&& python -m recommender.pipeline --config config/config.yaml
 
 Sample Benchmark Results
 On the default synthetic dataset (3,640 train events, 840 validation events across 210 queries, 1,120 test events across 280 queries; Two-Tower final train loss 0.6178):
-
+```
 Model	          Test Recall@10	Test Recall@20	            Test NDCG@10	     Test NDCG@20
 Sparse MF	    0.2357	         0.3857	                      0.1390	                0.1827
 Two-Tower	    0.2089	         0.4598	                      0.0998	                0.1828
-LightGBM	    0.1670	         0.4241	                      0.0825	                0.1681
-CatBoost           0.0661               0.1812                        0.0521                    0.0894
+LightGBM	       0.1670	         0.4241	                      0.0825	                0.1681
+CatBoost        0.0661           0.1812                         0.0521                  0.0894
+```
