@@ -1,0 +1,79 @@
+seed: 42
+device: "auto"
+
+database:
+  sqlite_path: "artifacts/ecommerce_rec.db"
+  schema_sql_path: "sql/01_schema.sql"
+  seed_sql_path: "sql/02_synthetic_seed.sql"
+  extract_sql_path: "sql/03_extract_interactions.sql"
+  use_synthetic_if_empty: true
+  synthetic_num_users: 450
+  synthetic_num_items: 260
+  synthetic_num_sessions: 1400
+  synthetic_events_per_session_min: 3
+  synthetic_events_per_session_max: 9
+
+temporal_split:
+  train_ratio: 0.65
+  val_ratio: 0.15
+  test_ratio: 0.20
+  min_interactions_per_user: 2
+  gap_seconds: 0
+  event_weights:
+    view: 1.0
+    add_to_cart: 3.0
+    purchase: 5.0
+
+sparse_mf:
+  factors: 48
+  regularization: 0.08
+  iterations: 20
+  alpha: 15.0
+
+two_tower:
+  embedding_dim: 64
+  hidden_dim: 128
+  dropout: 0.15
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  batch_size: 256
+  epochs: 12
+  num_negatives: 6
+  temperature: 0.1
+  top_k_retrieve: 50
+
+gbdt_ranker:
+  primary_model: "lightgbm"
+  also_train_catboost: true
+  hard_negatives_per_positive: 8
+  random_negatives_per_positive: 4
+  lightgbm:
+    objective: "lambdarank"
+    metric: "ndcg"
+    ndcg_eval_at: [5, 10, 20]
+    learning_rate: 0.05
+    num_leaves: 31
+    min_child_samples: 15
+    subsample: 0.85
+    colsample_bytree: 0.85
+    n_estimators: 220
+    random_state: 42
+  catboost:
+    loss_function: "YetiRank"
+    eval_metric: "NDCG:top=10"
+    iterations: 240
+    learning_rate: 0.05
+    depth: 6
+    l2_leaf_reg: 3.0
+    random_seed: 42
+
+evaluation:
+  k_values: [5, 10, 20]
+  max_eval_queries: 500
+  candidate_pool_size: 50
+
+mlflow:
+  tracking_uri: "file:./mlruns"
+  experiment_name: "two_tower_gbdt_ecommerce_recommender"
+  run_name: "full_two_stage_pipeline"
+  log_models: true

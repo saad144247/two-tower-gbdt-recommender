@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "two-tower-gbdt-recommender"
+version = "0.1.0"
+description = "Two-stage e-commerce recommender combining PyTorch Two-Tower retrieval and LightGBM/CatBoost re-ranking under strict time-split validation with MLflow tracking."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "torch>=2.2.0",
+    "lightgbm>=4.3.0",
+    "catboost>=1.2.5",
+    "mlflow>=2.12.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
